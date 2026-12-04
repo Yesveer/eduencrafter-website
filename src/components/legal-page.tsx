@@ -1,0 +1,47 @@
+import { Aurora } from "./ui";
+import { Reveal } from "./motion";
+
+export type LegalSection = { title: string; body: string };
+
+/** NOTE: section bodies are short summaries of the original pages. Replace with the client's approved legal text. */
+export function LegalPage({ title, meta, sections }: { title: string; meta: string; sections: LegalSection[] }) {
+  return (
+    <>
+      <section className="relative overflow-hidden pb-10 pt-32 sm:pt-36">
+        <Aurora />
+        <div className="container-x relative max-w-4xl">
+          <Reveal>
+            <h1 className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">{title}</h1>
+            <p className="mt-4 text-sm text-muted">{meta}</p>
+          </Reveal>
+        </div>
+      </section>
+      <div className="container-x grid max-w-6xl gap-10 lg:grid-cols-[240px_1fr]">
+        <nav className="hidden lg:block">
+          <ul className="sticky top-28 space-y-1 border-l border-line">
+            {sections.map((s, i) => (
+              <li key={s.title}>
+                <a href={`#s${i + 1}`} className="-ml-px block border-l-2 border-transparent py-1.5 pl-4 text-sm text-muted transition-colors hover:border-brand hover:text-fg">
+                  {i + 1}. {s.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="space-y-6">
+          {sections.map((s, i) => (
+            <Reveal key={s.title}>
+              <section id={`s${i + 1}`} className="rounded-3xl border border-line bg-surface p-7 sm:p-9">
+                <h2 className="font-display text-xl font-bold">
+                  <span className="mr-2 text-brand">{i + 1}.</span>
+                  {s.title}
+                </h2>
+                <p className="mt-3 leading-relaxed text-muted">{s.body}</p>
+              </section>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </>
+  );
+}
