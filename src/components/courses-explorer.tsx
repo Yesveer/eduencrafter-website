@@ -2,23 +2,48 @@
 
 import { useMemo, useState } from "react";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
-import { Search, X } from "lucide-react";
+import { ArrowDownUp, Search, Shuffle, X } from "lucide-react";
 import { categories, courses, type Category } from "@/data/courses";
 import { CourseCard } from "./course-card";
+import { Tilt } from "./interactive";
+
+type Sort = "recommended" | "fee-asc" | "fee-desc" | "weeks";
+const sorts: { k: Sort; l: string }[] = [
+  { k: "recommended", l: "Recommended" },
+  { k: "fee-asc", l: "Fee: low to high" },
+  { k: "fee-desc", l: "Fee: high to low" },
+  { k: "weeks", l: "Duration: shortest" },
+];
+const levels = ["All levels", "Beginner", "Intermediate", "Advanced"];
+
+// deterministic "random" tilt per card so server and client agree
+const spin = (i: number) => ((i * 37) % 11) - 5;
 
 export function CoursesExplorer({ limit, showSearch = false }: { limit?: number; showSearch?: boolean }) {
   const [cat, setCat] = useState<Category | "All">("All");
   const [q, setQ] = useState("");
+  const [sort, setSort] = useState<Sort>("recommended");
+  const [level, setLevel] = useState(levels[0]);
+  const [shuffle, setShuffle] = useState(0);
+
+  const bump = () => setShuffle((v) => v + 1);
 
   const list = useMemo(() => {
     const needle = q.trim().toLowerCase();
-    const filtered = courses.filter(
+    let out = courses.filter(
       (c) =>
         (cat === "All" || c.category === cat) &&
+        (level === levels[0] || (c.level ?? "").includes(level)) &&
         (!needle || `${c.title} ${c.category} ${c.intro} ${c.modules?.map((m) => m.title).join(" ")}`.toLowerCase().includes(needle)),
     );
-    return limit ? filtered.slice(0, limit) : filtered;
-  }, [cat, q, limit]);
+    out = [...out].sort((a, b) => {
+      if (sort === "fee-asc") return (a.fee ?? Infinity) - (b.fee ?? Infinity);
+      if (sort === "fee-desc") return (b.fee ?? -1) - (a.fee ?? -1);
+      if (sort === "weeks") return a.weeks - b.weeks;
+      return Number(!!b.featured) - Number(!!a.featured);
+    });
+    return limit ? out.slice(0, limit) : out;
+  }, [cat, q, limit, sort, level]);
 
   const chips: (Category | "All")[] = ["All", ...categories];
   const count = (c: Category | "All") => (c === "All" ? courses.length : courses.filter((x) => x.category === c).length);
@@ -31,25 +56,25 @@ export function CoursesExplorer({ limit, showSearch = false }: { limit?: number;
             {chips.map((c) => {
               const active = cat === c;
               return (
-                <button
+                <motion.button
                   key={c}
-                  onClick={() => setCat(c)}
+                  whileTap={{ scale: 0.92 }}
+                  onClick={() => {
+                    setCat(c);
+                    bump();
+                  }}
                   className={`relative shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
-                    active ? "border-transparent text-white" : "border-line bg-surface text-muted hover:text-fg"
+                    active ? "border-transparent text-white" : "border-line bg-surface text-muted hover:border-brand/40 hover:text-fg"
                   }`}
                 >
                   {active && (
-                    <motion.span
-                      layoutId="chip"
-                      className="absolute inset-0 rounded-full bg-brand-gradient"
-                      transition={{ type: "spring", stiffness: 400, damping: 32 }}
-                    />
+                    <motion.span layoutId="chip" className="absolute inset-0 rounded-full bg-brand-gradient shadow-lg" transition={{ type: "spring", stiffness: 400, damping: 30 }} />
                   )}
                   <span className="relative">
                     {c === "All" ? "All Programs" : c}
                     <span className={`ml-1.5 text-xs ${active ? "text-white/80" : "text-muted"}`}>{count(c)}</span>
                   </span>
-                </button>
+                </motion.button>
               );
             })}
           </div>
@@ -75,32 +100,85 @@ export function CoursesExplorer({ limit, showSearch = false }: { limit?: number;
       </div>
 
       {showSearch && (
-        <p className="mt-6 text-sm text-muted">
-          Showing <span className="font-semibold text-fg">{list.length}</span> program{list.length === 1 ? "" : "s"}
-        </p>
+        <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-muted">
+            Showing{" "}
+            <motion.span key={list.length} initial={{ y: -8, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="inline-block font-bold text-fg">
+              {list.length}
+            </motion.span>{" "}
+            program{list.length === 1 ? "" : "s"}
+          </p>
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="flex rounded-full border border-line bg-surface p-1 text-xs font-semibold">
+              {levels.map((l) => (
+                <button
+                  key={l}
+                  onClick={() => {
+                    setLevel(l);
+                    bump();
+                  }}
+                  className={`relative rounded-full px-3 py-1.5 transition-colors ${level === l ? "text-white" : "text-muted hover:text-fg"}`}
+                >
+                  {level === l && <motion.span layoutId="lvl-pill" className="absolute inset-0 rounded-full bg-accent-gradient" />}
+                  <span className="relative">{l}</span>
+                </button>
+              ))}
+            </div>
+            <label className="relative flex items-center gap-2 rounded-full border border-line bg-surface py-1.5 pl-3 pr-2 text-xs font-semibold">
+              <ArrowDownUp className="size-3.5 text-brand" />
+              <select
+                value={sort}
+                onChange={(e) => {
+                  setSort(e.target.value as Sort);
+                  bump();
+                }}
+                aria-label="Sort programs"
+                className="cursor-pointer bg-transparent pr-1 outline-none"
+              >
+                {sorts.map((s) => (
+                  <option key={s.k} value={s.k}>{s.l}</option>
+                ))}
+              </select>
+            </label>
+            <button onClick={bump} aria-label="Shuffle animation" title="Shuffle" className="grid size-8 place-items-center rounded-full border border-line bg-surface text-muted transition-colors hover:text-brand">
+              <motion.span key={shuffle} initial={{ rotate: -180 }} animate={{ rotate: 0 }}><Shuffle className="size-3.5" /></motion.span>
+            </button>
+          </div>
+        </div>
       )}
 
       <motion.div layout className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
-          {list.map((c) => (
+          {list.map((c, i) => (
             <motion.div
               key={c.slug}
               layout
-              initial={{ opacity: 0, scale: 0.94, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.94 }}
-              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0, scale: 0.7, y: 60, rotate: spin(i) * 2 }}
+              animate={{ opacity: 1, scale: 1, y: 0, rotate: 0 }}
+              exit={{ opacity: 0, scale: 0.6, rotate: spin(i) * 3, transition: { duration: 0.25 } }}
+              transition={{ type: "spring", stiffness: 260, damping: 22, delay: i * 0.05 }}
             >
-              <CourseCard course={c} />
+              {/* a quick wobble on every filter/sort change makes the shuffle visible even for cards that stay */}
+              <motion.div
+                key={shuffle}
+                className="h-full"
+                initial={shuffle ? { rotate: spin(i), scale: 0.94 } : false}
+                animate={{ rotate: 0, scale: 1 }}
+                transition={{ type: "spring", stiffness: 300, damping: 14, delay: i * 0.04 }}
+              >
+                <Tilt className="h-full">
+                  <CourseCard course={c} />
+                </Tilt>
+              </motion.div>
             </motion.div>
           ))}
         </AnimatePresence>
       </motion.div>
 
       {list.length === 0 && (
-        <div className="mt-10 rounded-3xl border border-dashed border-line p-12 text-center text-muted">
-          No programs match “{q}”. Try a different keyword.
-        </div>
+        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-10 rounded-3xl border border-dashed border-line p-12 text-center text-muted">
+          No programs match your filters. Try a different keyword or level.
+        </motion.div>
       )}
     </div>
   );

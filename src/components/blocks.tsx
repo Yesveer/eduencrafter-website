@@ -2,13 +2,14 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { Counter, Reveal, Stagger, StaggerItem } from "./motion";
 import { Aurora, ButtonLink } from "./ui";
+import { Spotlight } from "./interactive";
 
 export type Stat = { value: string; label: string };
 
 export function StatsBand({ stats }: { stats: Stat[] }) {
   return (
     <Reveal>
-      <div className="relative overflow-hidden rounded-3xl border border-line bg-surface">
+      <Spotlight className="overflow-hidden rounded-3xl border border-line bg-surface">
         <div aria-hidden className="absolute inset-0 grid-bg animate-grid opacity-60" />
         <div className="relative grid grid-cols-2 lg:grid-cols-4">
           {stats.map((s, i) => (
@@ -26,7 +27,7 @@ export function StatsBand({ stats }: { stats: Stat[] }) {
             </div>
           ))}
         </div>
-      </div>
+      </Spotlight>
     </Reveal>
   );
 }
@@ -125,7 +126,7 @@ export function CtaBand({
   return (
     <section className="container-x">
       <Reveal>
-        <div className="relative overflow-hidden rounded-[2rem] bg-[#0b1024] px-6 py-16 text-center text-white sm:px-12 sm:py-20">
+        <Spotlight color="255 255 255" size={520} className="overflow-hidden rounded-[2rem] bg-[#0b1024] px-6 py-16 text-center text-white sm:px-12 sm:py-20">
           <div aria-hidden className="absolute inset-0 bg-brand-gradient animate-gradient opacity-90" />
           <div aria-hidden className="absolute inset-0 [background-image:linear-gradient(rgba(255,255,255,.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.08)_1px,transparent_1px)] [background-size:40px_40px] animate-grid mask-radial" />
           <div aria-hidden className="absolute -left-20 -top-20 size-72 animate-blob rounded-full bg-white/15 blur-3xl" />
@@ -156,7 +157,7 @@ export function CtaBand({
               )}
             </div>
           </div>
-        </div>
+        </Spotlight>
       </Reveal>
     </section>
   );

@@ -24,6 +24,8 @@ export type Course = {
   modules?: Module[];
   intro: string;
   alignment?: string;
+  /** Optional cover image, e.g. "/courses/cloud-computing-architect.webp". Falls back to the animated illustration. */
+  image?: string;
 };
 
 export const courses: Course[] = [

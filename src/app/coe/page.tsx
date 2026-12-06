@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { Award, BookOpenCheck, CheckCircle2, FlaskConical, GraduationCap, Presentation, School } from "lucide-react";
-import { PageHero, PillarGrid, CtaBand } from "@/components/blocks";
+import { Award, BookOpenCheck, FlaskConical, Presentation, PhoneCall, Search, FileSignature, Rocket } from "lucide-react";
+import { PageHero, PillarGrid, CtaBand, StatsBand } from "@/components/blocks";
+import { CoeConfigurator, CoeHeroVisual, RoiToggle } from "@/components/coe/coe-visuals";
 import { Section, SectionHeading } from "@/components/ui";
 import { Steps } from "@/components/steps";
 import { LeadForm } from "@/components/lead-form";
+import { FormWithSteps } from "@/components/form-section";
 import { baseFields } from "@/data/forms";
-import { Reveal, Stagger, StaggerItem } from "@/components/motion";
 import { intakeOptions, site } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -30,6 +31,14 @@ const roi = {
   ],
 };
 
+// NOTE: next-step wording is a draft. Confirm the process with the client.
+const nextSteps = [
+  { icon: PhoneCall, title: "Response within 24 hours", text: "Our institutional desk reviews your requirements and schedules a call." },
+  { icon: Search, title: "Institutional needs audit", text: "We understand your programs, intake, existing labs and accreditation goals." },
+  { icon: FileSignature, title: "MoU & lab blueprint", text: "You receive a tailored CoE proposal, lab blueprint and draft MoU." },
+  { icon: Rocket, title: "Lab setup & faculty enablement", text: "We provision the labs, train your faculty and launch the first cohort." },
+];
+
 export default function CoePage() {
   return (
     <>
@@ -41,13 +50,19 @@ export default function CoePage() {
         primary={{ label: "Request Institutional Proposal", href: "#coe-proposal" }}
         secondary={{ label: "Talk to our CoE desk", href: "/contact?type=college" }}
         note="CoE frameworks are designed to support NBA, NAAC and AICTE industry-alignment criteria. Subject to authorized partnership status and approved branding."
-        stats={[
-          { value: "30+", label: "Academic Campuses Empowered" },
-          { value: "500+", label: "Faculty Members Enabled" },
-          { value: "15,000+", label: "Students Trained Annually" },
-          { value: "100%", label: "Hands-on Sandbox Access" },
-        ]}
+        visual={<CoeHeroVisual />}
       />
+
+      <div className="container-x">
+        <StatsBand
+          stats={[
+            { value: "30+", label: "Academic Campuses Empowered" },
+            { value: "500+", label: "Faculty Members Enabled" },
+            { value: "15,000+", label: "Students Trained Annually" },
+            { value: "100%", label: "Hands-on Sandbox Access" },
+          ]}
+        />
+      </div>
 
       <Section id="pillars">
         <SectionHeading
@@ -64,7 +79,16 @@ export default function CoePage() {
         />
       </Section>
 
-      <Section className="bg-surface-2/50">
+      <Section id="configurator" className="bg-surface-2/50">
+        <SectionHeading
+          eyebrow="Design your CoE"
+          title={<>Configure your <span className="text-gradient">Center of Excellence</span></>}
+          sub="Pick the lab focus areas and your intake. Watch the floor plan and certification tracks update."
+        />
+        <CoeConfigurator />
+      </Section>
+
+      <Section id="roadmap">
         <SectionHeading
           eyebrow="CoE Setup Roadmap"
           title={<>From audit to launch <span className="text-gradient">within 8 weeks</span></>}
@@ -80,49 +104,30 @@ export default function CoePage() {
         />
       </Section>
 
-      <Section>
+      <Section className="bg-surface-2/50">
         <SectionHeading eyebrow="Outcomes" title={<>Measurable <span className="text-gradient">Return on Investment</span></>} />
-        <Stagger className="mt-14 grid gap-6 md:grid-cols-2">
-          {[
-            { icon: School, title: "Benefits for the Institution", items: roi.institution },
-            { icon: GraduationCap, title: "Benefits for Students", items: roi.students },
-          ].map((b) => (
-            <StaggerItem key={b.title}>
-              <div className="spin-border h-full rounded-3xl border border-line bg-surface p-7 sm:p-9">
-                <div className="flex items-center gap-3">
-                  <span className="grid size-12 place-items-center rounded-2xl bg-brand-gradient text-white"><b.icon className="size-6" /></span>
-                  <h3 className="font-display text-xl font-bold">{b.title}</h3>
-                </div>
-                <ul className="mt-6 space-y-3.5">
-                  {b.items.map((t) => (
-                    <li key={t} className="flex gap-3 text-muted">
-                      <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-emerald-500" />
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </StaggerItem>
-          ))}
-        </Stagger>
+        <RoiToggle institution={roi.institution} students={roi.students} />
       </Section>
 
-      <Section className="pt-0">
-        <Reveal>
-          <LeadForm
-            id="coe-proposal"
-            title="Request a Custom CoE Proposal & MoU Blueprint"
-            sub="Tell us about your institution. Our CoE team will share a tailored proposal."
-            to={site.email}
-            subject="CoE Proposal Request"
-            submitLabel="Submit Institutional CoE Inquiry"
-            fields={[
-              ...baseFields(),
-              { name: "intake", label: "Estimated Annual Student Intake", type: "select", options: intakeOptions },
-              { name: "note", label: "Specific Lab Focus / Requirement Note", type: "textarea" },
-            ]}
-          />
-        </Reveal>
+      <Section id="coe-proposal">
+        <FormWithSteps
+          sub="From your enquiry to a running Center of Excellence."
+          steps={nextSteps}
+          form={
+            <LeadForm
+              title="Request a Custom CoE Proposal & MoU Blueprint"
+              sub="Tell us about your institution. Our CoE team will share a tailored proposal."
+              to={site.email}
+              subject="CoE Proposal Request"
+              submitLabel="Submit Institutional CoE Inquiry"
+              fields={[
+                ...baseFields(),
+                { name: "intake", label: "Estimated Annual Student Intake", type: "select", options: intakeOptions },
+                { name: "note", label: "Specific Lab Focus / Requirement Note", type: "textarea" },
+              ]}
+            />
+          }
+        />
       </Section>
 
       <CtaBand

@@ -15,11 +15,18 @@ import {
   Signal,
   Sparkles,
   Users,
+  PhoneCall,
+  MessageCircle,
+  BadgeIndianRupee,
+  Rocket,
 } from "lucide-react";
 import { courses, getCourse, inr } from "@/data/courses";
 import { CourseArt } from "@/components/course-card";
 import { Curriculum } from "@/components/curriculum";
+import { WeekExplorer } from "@/components/week-explorer";
+import { Spotlight, Tilt } from "@/components/interactive";
 import { LeadForm } from "@/components/lead-form";
+import { FormWithSteps } from "@/components/form-section";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion";
 import { Aurora, ButtonLink, Initials } from "@/components/ui";
 import { site } from "@/data/site";
@@ -33,6 +40,14 @@ export async function generateMetadata({ params }: PageProps<"/courses/[slug]">)
   const c = getCourse(slug);
   return c ? { title: c.title, description: c.intro } : {};
 }
+
+// NOTE: next-step wording is a draft. Confirm the admissions process with the client.
+const applySteps = [
+  { icon: PhoneCall, title: "Counselor call within 24 hours", text: "A program counselor reaches out to understand your background." },
+  { icon: MessageCircle, title: "Goals & fit discussion", text: "We confirm the program fits your goals and share the cohort dates." },
+  { icon: BadgeIndianRupee, title: "Fee & scholarship options", text: "Review the fee, payment options and any scholarship eligibility." },
+  { icon: Rocket, title: "Seat confirmed & onboarding", text: "Get access to the learning portal and join your first live class." },
+];
 
 const anchors = [
   ["overview", "Overview"],
@@ -168,11 +183,11 @@ async function CourseView({ params }: { params: PageProps<"/courses/[slug]">["pa
             <Stagger className="mt-8 grid gap-4 sm:grid-cols-2">
               {highlights.map((h) => (
                 <StaggerItem key={h.title}>
-                  <div className="spin-border h-full rounded-2xl border border-line bg-surface p-5 transition-transform hover:-translate-y-1">
-                    <h.icon className="size-6 text-brand" />
+                  <Spotlight className="spin-border group h-full rounded-2xl border border-line bg-surface p-5 transition-transform hover:-translate-y-1">
+                    <span className="grid size-11 place-items-center rounded-xl bg-brand/10 text-brand transition-all duration-300 group-hover:rotate-6 group-hover:bg-brand group-hover:text-white"><h.icon className="size-6" /></span>
                     <h3 className="mt-3 font-display font-bold">{h.title}</h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-muted">{h.text}</p>
-                  </div>
+                  </Spotlight>
                 </StaggerItem>
               ))}
             </Stagger>
@@ -186,7 +201,10 @@ async function CourseView({ params }: { params: PageProps<"/courses/[slug]">["pa
               </h2>
             </Reveal>
             {c.modules ? (
-              <Curriculum modules={c.modules} />
+              <>
+                <WeekExplorer modules={c.modules} weeks={c.weeks} />
+                <Curriculum modules={c.modules} />
+              </>
             ) : (
               <Reveal>
                 <div className="mt-6 flex items-center gap-4 rounded-2xl border border-dashed border-line p-6 text-muted">
@@ -222,7 +240,9 @@ async function CourseView({ params }: { params: PageProps<"/courses/[slug]">["pa
             <Reveal>
               <span className="text-xs font-semibold uppercase tracking-wider text-brand">Certificate</span>
               <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight">Earn a verifiable credential</h2>
-              <div className="relative mt-6 overflow-hidden rounded-3xl border border-line bg-surface p-8 sm:p-10">
+              <Tilt className="mt-6" max={6}>
+              <div className="relative overflow-hidden rounded-3xl border-2 border-brand/20 bg-surface p-8 shadow-[0_30px_60px_-30px_rgb(var(--glow)/0.5)] sm:p-10">
+                <div aria-hidden className="absolute inset-3 rounded-2xl border border-dashed border-line" />
                 <div aria-hidden className="absolute inset-y-0 left-0 w-1/3 animate-shine bg-gradient-to-r from-transparent via-brand/10 to-transparent" />
                 <div className="absolute right-6 top-6 grid size-20 animate-spin-slow place-items-center rounded-full border-2 border-dashed border-brand/40">
                   <BadgeCheck className="size-9 text-brand" style={{ animation: "orbit-rev 40s linear infinite" }} />
@@ -232,6 +252,7 @@ async function CourseView({ params }: { params: PageProps<"/courses/[slug]">["pa
                 <div className="mt-6 h-px w-40 bg-brand-gradient" />
                 <div className="mt-3 text-sm text-muted">Issued by EduEncrafters on successful completion of all modules and the capstone assessment.</div>
               </div>
+              </Tilt>
             </Reveal>
           </section>
 
@@ -255,23 +276,6 @@ async function CourseView({ params }: { params: PageProps<"/courses/[slug]">["pa
             </Reveal>
           </section>
 
-          <section id="apply">
-            <LeadForm
-              title="Reserve your seat"
-              sub="Next cohort starts soon. Share your details and a program counselor will contact you with dates."
-              to={site.email}
-              subject={`Application: ${c.title}${c.code ? ` (${c.code})` : ""}`}
-              submitLabel="Submit application"
-              consent="I agree to be contacted about this program."
-              fields={[
-                { name: "name", label: "Full name", required: true },
-                { name: "email", label: "Email address", type: "email", required: true },
-                { name: "phone", label: "Phone number (10 digits)", type: "tel", required: true },
-                { name: "experience", label: "Work experience (Yrs)", type: "number" },
-                { name: "org", label: "Organization", full: true },
-              ]}
-            />
-          </section>
         </div>
 
         <aside className="hidden lg:block">
@@ -298,6 +302,30 @@ async function CourseView({ params }: { params: PageProps<"/courses/[slug]">["pa
           </div>
         </aside>
       </div>
+
+      <section id="apply" className="container-x pb-20">
+        <FormWithSteps
+          sub="From application to your first live class."
+          steps={applySteps}
+          form={
+              <LeadForm
+                title="Reserve your seat"
+                sub="Next cohort starts soon. Share your details and a program counselor will contact you with dates."
+                to={site.email}
+                subject={`Application: ${c.title}${c.code ? ` (${c.code})` : ""}`}
+                submitLabel="Submit application"
+                consent="I agree to be contacted about this program."
+                fields={[
+                  { name: "name", label: "Full name", required: true },
+                  { name: "email", label: "Email address", type: "email", required: true },
+                  { name: "phone", label: "Phone number (10 digits)", type: "tel", required: true },
+                  { name: "experience", label: "Work experience (Yrs)", type: "number" },
+                  { name: "org", label: "Organization", full: true },
+                ]}
+              />
+          }
+        />
+      </section>
 
       <section className="container-x">
         <Reveal>

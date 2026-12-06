@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import { CourseScene } from "./course-scene";
 import { ArrowUpRight, Brain, Clock, Cloud, Code2, Database, Monitor, Server, ShieldCheck, Signal } from "lucide-react";
 import type { Category, Course } from "@/data/courses";
 import { inr } from "@/data/courses";
@@ -14,7 +16,6 @@ export const categoryStyle: Record<Category, { icon: React.ElementType; from: st
 
 export function CourseArt({ course, large = false }: { course: Course; large?: boolean }) {
   const s = categoryStyle[course.category];
-  const Icon = s.icon;
   return (
     <div
       className={`relative overflow-hidden ${large ? "h-full min-h-64 rounded-3xl" : "h-44"}`}
@@ -23,13 +24,14 @@ export function CourseArt({ course, large = false }: { course: Course; large?: b
       <div aria-hidden className="absolute inset-0 [background-image:radial-gradient(rgba(255,255,255,.25)_1px,transparent_1px)] [background-size:16px_16px] animate-grid" />
       <div aria-hidden className="absolute -right-10 -top-10 size-44 rounded-full border-[18px] border-white/15 animate-spin-slow" />
       <div aria-hidden className="absolute -bottom-16 -left-8 size-40 animate-blob rounded-full bg-white/20 blur-2xl" />
-      <Icon
-        aria-hidden
-        className={`absolute text-white/90 drop-shadow-lg transition-transform duration-700 group-hover:scale-110 group-hover:-rotate-6 ${
-          large ? "bottom-8 right-8 size-28" : "bottom-5 right-5 size-16"
-        }`}
-        strokeWidth={1.4}
-      />
+      {course.image ? (
+        <>
+          <Image src={course.image} alt="" fill sizes={large ? "(min-width:1024px) 40vw, 100vw" : "(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"} className="object-cover transition-transform duration-700 group-hover:scale-105" />
+          <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20" />
+        </>
+      ) : (
+        <CourseScene slug={course.slug} />
+      )}
       <div className="absolute left-4 top-4 flex gap-2">
         <span className="rounded-full bg-white/20 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur">{course.category}</span>
         {course.featured && (
