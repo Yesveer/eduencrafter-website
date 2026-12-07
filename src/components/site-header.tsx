@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Menu, X, ArrowRight } from "lucide-react";
 import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
+import { AuthButtons, MobileAuthButtons } from "./auth-buttons";
 import { nav } from "@/data/site";
 
 export function SiteHeader() {
@@ -100,13 +101,7 @@ export function SiteHeader() {
           <div className="hidden sm:block">
             <ThemeToggle />
           </div>
-          <Link
-            href="/contact"
-            className="relative hidden overflow-hidden rounded-full bg-fg px-4 py-2 text-sm font-semibold text-bg transition-transform hover:scale-[1.03] md:inline-flex"
-          >
-            <span className="relative z-10">Partner With Us</span>
-            <span className="absolute inset-y-0 left-0 w-1/3 animate-shine bg-gradient-to-r from-transparent via-white/35 to-transparent" />
-          </Link>
+          <AuthButtons />
           <button
             onClick={() => setOpen((o) => !o)}
             className="grid size-10 place-items-center rounded-full border border-line bg-surface lg:hidden"
@@ -168,12 +163,7 @@ export function SiteHeader() {
                 <span className="text-sm font-medium text-muted">Appearance</span>
                 <ThemeToggle />
               </div>
-              <Link
-                href="/contact"
-                className="mt-3 rounded-2xl bg-accent-gradient animate-gradient px-5 py-4 text-center font-semibold text-white"
-              >
-                Partner With Us
-              </Link>
+              <MobileAuthButtons />
             </div>
           </motion.div>
         )}
