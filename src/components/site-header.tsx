@@ -30,7 +30,8 @@ export function SiteHeader() {
     document.body.style.overflow = open ? "hidden" : "";
   }, [open]);
 
-  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+  const isActive = (item: { href: string; match?: string[] }) =>
+    item.href === "/" ? pathname === "/" : (item.match ?? [item.href]).some((h) => pathname.startsWith(h));
 
   return (
     <header
@@ -47,7 +48,7 @@ export function SiteHeader() {
               <Link
                 href={item.href}
                 className={`relative flex items-center gap-1 rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
-                  isActive(item.href) ? "text-fg" : "text-muted hover:text-fg"
+                  isActive(item) ? "text-fg" : "text-muted hover:text-fg"
                 }`}
               >
                 {hover === item.label && (
@@ -59,7 +60,7 @@ export function SiteHeader() {
                 )}
                 {item.label}
                 {item.children && <ChevronDown className="size-3.5 transition-transform group-hover:rotate-180" />}
-                {isActive(item.href) && (
+                {isActive(item) && (
                   <span className="absolute -bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-brand" />
                 )}
               </Link>
@@ -147,7 +148,7 @@ export function SiteHeader() {
                   <Link
                     href={item.href}
                     className={`block rounded-xl px-3 py-3 font-display text-xl font-bold ${
-                      isActive(item.href) ? "text-brand" : ""
+                      isActive(item) ? "text-brand" : ""
                     }`}
                   >
                     {item.label}

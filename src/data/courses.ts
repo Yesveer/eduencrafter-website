@@ -31,6 +31,7 @@ export type Course = {
 export const courses: Course[] = [
   {
     slug: "cloud-computing-architect",
+    image: "/courses/cloud-computing-architect.webp",
     code: "CEL-CCA-101",
     title: "Cloud Computing Architect",
     category: "Cloud",
@@ -53,6 +54,7 @@ export const courses: Course[] = [
   },
   {
     slug: "fullstack-nextjs-mern",
+    image: "/courses/fullstack-nextjs-mern.webp",
     code: "CEL-FSD-202",
     title: "Full Stack Next.js & MERN",
     category: "Full Stack",
@@ -75,6 +77,7 @@ export const courses: Course[] = [
   },
   {
     slug: "devops-kubernetes-masterclass",
+    image: "/courses/devops-kubernetes-masterclass.webp",
     code: "CEL-DOP-303",
     title: "DevOps & Kubernetes Masterclass",
     category: "DevOps",
@@ -98,6 +101,7 @@ export const courses: Course[] = [
   },
   {
     slug: "ai-machine-learning-engineering",
+    image: "/courses/ai-machine-learning-engineering.webp",
     code: "CEL-AIM-404",
     title: "AI & Machine Learning Engineering",
     category: "AI & ML",
@@ -120,6 +124,7 @@ export const courses: Course[] = [
   },
   {
     slug: "cybersecurity-analyst-soc",
+    image: "/courses/cybersecurity-analyst-soc.webp",
     code: "CEL-SEC-505",
     title: "Cybersecurity Analyst & SOC",
     category: "Cybersecurity",
@@ -142,6 +147,7 @@ export const courses: Course[] = [
   },
   {
     slug: "data-science-big-data",
+    image: "/courses/data-science-big-data.webp",
     code: "CEL-DAT-606",
     title: "Data Science & Big Data Analytics",
     category: "Data Science",
@@ -163,6 +169,7 @@ export const courses: Course[] = [
   },
   {
     slug: "aws-solutions-architect",
+    image: "/courses/aws-solutions-architect.webp",
     code: "CEL-AWS-707",
     title: "AWS Certified Solutions Architect",
     category: "Cloud",
@@ -184,6 +191,7 @@ export const courses: Course[] = [
   },
   {
     slug: "enterprise-java-microservices",
+    image: "/courses/enterprise-java-microservices.webp",
     title: "Enterprise Java & Microservices",
     category: "Full Stack",
     weeks: 18,

@@ -31,6 +31,7 @@ export function LeadForm({
 }) {
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [serverError, setServerError] = useState("");
 
   function validate(data: FormData) {
     const e: Record<string, string> = {};
@@ -44,19 +45,32 @@ export function LeadForm({
     return e;
   }
 
-  function onSubmit(ev: React.FormEvent<HTMLFormElement>) {
+  async function onSubmit(ev: React.FormEvent<HTMLFormElement>) {
     ev.preventDefault();
     const data = new FormData(ev.currentTarget);
     const e = validate(data);
     setErrors(e);
+    setServerError("");
     if (Object.keys(e).length) return;
     setState("sending");
-    const body = fields.map((f) => `${f.label}: ${String(data.get(f.name) ?? "").trim() || "-"}`).join("\n");
-    // No backend yet: hand the enquiry to the visitor's email app.
-    setTimeout(() => {
-      window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    try {
+      const res = await fetch("/api/enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          subject,
+          page: window.location.pathname,
+          website: String(data.get("website") ?? ""),
+          entries: fields.map((f) => ({ name: f.name, label: f.label, value: String(data.get(f.name) ?? "").trim() })),
+        }),
+      });
+      const json = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+      if (!res.ok || !json.ok) throw new Error(json.error || "Something went wrong. Please try again.");
       setState("done");
-    }, 600);
+    } catch (err) {
+      setServerError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+      setState("idle");
+    }
   }
 
   const input =
@@ -80,10 +94,9 @@ export function LeadForm({
               <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", delay: 0.1 }}>
                 <CheckCircle2 className="size-14 text-emerald-500" />
               </motion.span>
-              <h4 className="mt-4 font-display text-xl font-bold">Almost done!</h4>
+              <h4 className="mt-4 font-display text-xl font-bold">Thank you! Your enquiry is on its way.</h4>
               <p className="mt-2 max-w-md text-sm text-muted">
-                Your email app has opened with these details. Press <b>Send</b> to reach our team, or write to{" "}
-                <a href={`mailto:${to}`} className="font-semibold text-brand">{to}</a>.
+                We&apos;ve emailed you a confirmation with a copy of your details. Our team will get back to you within 24 hours.
               </p>
               <button onClick={() => setState("idle")} className="mt-6 text-sm font-semibold text-brand">
                 Submit another enquiry
@@ -138,6 +151,17 @@ export function LeadForm({
                   {errors.consent && <span className="block text-xs text-red-500">{errors.consent}</span>}
                 </span>
               </label>
+
+              {/* honeypot for bots: hidden from people and screen readers */}
+              <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] size-px opacity-0" />
+
+              <AnimatePresence>
+                {serverError && (
+                  <motion.p initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} role="alert" className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-600 sm:col-span-2 dark:text-red-400">
+                    {serverError} You can also write to <a href={`mailto:${to}`} className="font-semibold underline">{to}</a>.
+                  </motion.p>
+                )}
+              </AnimatePresence>
 
               <button
                 type="submit"

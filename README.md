@@ -27,7 +27,8 @@ If `npm install` fails with an `EACCES` error in `~/.npm/_cacache`, your npm cac
 
 - **Testimonial quotes and FAQ answers are drafts.** Replace them with the client's approved text. Search the code for `NOTE:`.
 - **Privacy and Terms pages are short summaries.** Replace them with the full legal text.
-- **Forms have no backend yet.** On submit they open the visitor's email app pre-filled to `partnerships@eduencrafters.com`. Connect them to an API, CRM or email service.
+- **Forms send real email.** Every form posts to `src/app/api/enquiry/route.ts`, which sends one email to the team inbox (`MAIL_TO`, with Reply-To set to the visitor) and a confirmation copy to the visitor. Copy `.env.example` to `.env.local` and fill in the SMTP settings, then restart the server. Without them, forms show "Email service is not configured". On Vercel or another host, add the same variables in the project's environment settings.
+- **Course photos** in `public/courses/` are free Unsplash photos (Unsplash License, no attribution required). To swap one, replace the `.webp` file (1600×900).
 - **Logo mark** (`public/logo-mark.png`) was cut out of a 840×266 screenshot of the logo, so it is low-resolution. Replace it with the original high-res/SVG file when available. The wordmark is rendered as text in the logo colours (blue `#0963D3`, orange `#FB6B09`).
 - **Robotics, IoT, Gen AI, Blockchain, AR/VR, Embedded, Drones** etc. appear in the hero animation and tickers only (`src/data/domains.ts`). They are not course pages yet.
 - **Enterprise Java & Microservices** has no fee, modules or instructor (not captured from the old site).

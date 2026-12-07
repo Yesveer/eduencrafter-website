@@ -46,7 +46,6 @@ export function CoursesExplorer({ limit, showSearch = false }: { limit?: number;
   }, [cat, q, limit, sort, level]);
 
   const chips: (Category | "All")[] = ["All", ...categories];
-  const count = (c: Category | "All") => (c === "All" ? courses.length : courses.filter((x) => x.category === c).length);
 
   return (
     <div className="mt-12">
@@ -70,10 +69,7 @@ export function CoursesExplorer({ limit, showSearch = false }: { limit?: number;
                   {active && (
                     <motion.span layoutId="chip" className="absolute inset-0 rounded-full bg-brand-gradient shadow-lg" transition={{ type: "spring", stiffness: 400, damping: 30 }} />
                   )}
-                  <span className="relative">
-                    {c === "All" ? "All Programs" : c}
-                    <span className={`ml-1.5 text-xs ${active ? "text-white/80" : "text-muted"}`}>{count(c)}</span>
-                  </span>
+                  <span className="relative">{c === "All" ? "All Programs" : c}</span>
                 </motion.button>
               );
             })}
