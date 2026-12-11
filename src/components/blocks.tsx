@@ -6,32 +6,6 @@ import { Spotlight } from "./interactive";
 
 export type Stat = { value: string; label: string };
 
-export function StatsBand({ stats }: { stats: Stat[] }) {
-  return (
-    <Reveal>
-      <Spotlight className="overflow-hidden rounded-3xl border border-line bg-surface">
-        <div aria-hidden className="absolute inset-0 grid-bg animate-grid opacity-60" />
-        <div className="relative grid grid-cols-2 lg:grid-cols-4">
-          {stats.map((s, i) => (
-            <div
-              key={s.label}
-              className={`group relative border-line px-5 py-8 text-center sm:px-8 sm:py-10 ${i < 2 ? "border-b lg:border-b-0" : ""} ${
-                i % 2 === 0 ? "border-r" : ""
-              } ${i === 1 ? "lg:border-r" : ""}`}
-            >
-              <div className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
-                <Counter value={s.value} className="text-gradient" />
-              </div>
-              <div className="mt-2 text-sm font-medium text-muted">{s.label}</div>
-              <span className="absolute inset-x-8 bottom-0 h-0.5 origin-left scale-x-0 bg-brand-gradient transition-transform duration-500 group-hover:scale-x-100" />
-            </div>
-          ))}
-        </div>
-      </Spotlight>
-    </Reveal>
-  );
-}
-
 export function Marquee({ items, label, reverse = false }: { items: string[]; label?: string; reverse?: boolean }) {
   const row = [...items, ...items];
   return (
@@ -191,7 +165,7 @@ export function PageHero({
   return (
     <section className="relative overflow-hidden pb-16 pt-32 sm:pt-36 lg:pb-20 lg:pt-40">
       <Aurora />
-      <div className="container-x relative grid items-center gap-12 lg:grid-cols-[1.25fr_1fr]">
+      <div className={`container-x relative grid items-center gap-12 ${visual || stats ? "lg:grid-cols-[1.25fr_1fr]" : "max-w-5xl"}`}>
         <Reveal>
           <span className="inline-flex items-center gap-2 rounded-full border border-brand/25 bg-brand/8 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-brand">
             <span className="size-1.5 animate-pulse rounded-full bg-brand" />

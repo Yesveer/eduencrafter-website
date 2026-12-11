@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { PhoneCall, Users, ClipboardCheck, Rocket } from "lucide-react";
-import { PageHero, CtaBand, StatsBand } from "@/components/blocks";
+import { PageHero, CtaBand } from "@/components/blocks";
 import { CampusHeroVisual, CohortSegmentation, TrainingPlan } from "@/components/campus/campus-visuals";
 import { Section, SectionHeading } from "@/components/ui";
 import { Steps } from "@/components/steps";
-import { Testimonials } from "@/components/testimonials";
 import { LeadForm } from "@/components/lead-form";
 import { FormWithSteps } from "@/components/form-section";
 import { baseFields } from "@/data/forms";
@@ -36,17 +35,6 @@ export default function CollegePage() {
         visual={<CampusHeroVisual />}
       />
 
-      <div className="container-x">
-        <StatsBand
-          stats={[
-            { value: "85%+", label: "Average Technical Clear Rate" },
-            { value: "200+", label: "Campus Drives Supported" },
-            { value: "50,000+", label: "Mock Interviews Conducted" },
-            { value: "4.8 / 5", label: "TPO & Dean Satisfaction" },
-          ]}
-        />
-      </div>
-
       <Section id="pillars">
         <SectionHeading eyebrow="Curriculum" title={<>Four Pillars of <span className="text-gradient">Technical Employability</span></>} sub="150 classroom hours plus 1-on-1 mock interviews. Click a pillar or a slice to explore." />
         <TrainingPlan />
@@ -71,27 +59,6 @@ export default function CollegePage() {
           sub="Every student starts with a baseline test, so nobody sits through training they don't need."
         />
         <CohortSegmentation />
-      </Section>
-
-      <Section className="bg-surface-2/50">
-        <SectionHeading eyebrow="TPO Endorsements" title={<>Trusted by <span className="text-gradient">placement leaders</span></>} />
-        {/* NOTE: quotes are drafts. Replace with the original approved testimonial text before going live. */}
-        <Testimonials
-          items={[
-            {
-              quote: "The diagnostic-first approach helped us segment our batch and focus effort where it mattered before the placement season.",
-              name: "Prof. S. K. Bhattacharya",
-              role: "Head - Training & Corporate Relations",
-              org: "National Institute of Technology & Management",
-            },
-            {
-              quote: "Mock interviews with industry engineers gave our students the confidence and feedback that classroom training alone could not.",
-              name: "Dr. Meenakshi Sundaram",
-              role: "Director of Placements",
-              org: "Southern Engineering Academy",
-            },
-          ]}
-        />
       </Section>
 
       <Section id="tp-inquiry">

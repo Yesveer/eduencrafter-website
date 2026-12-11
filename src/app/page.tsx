@@ -1,13 +1,12 @@
 import { CalendarCheck } from "lucide-react";
 import { Hero } from "@/components/home/hero";
-import { CtaBand, Marquee, StatsBand } from "@/components/blocks";
+import { CtaBand, Marquee } from "@/components/blocks";
 import { Section, SectionHeading, ButtonLink } from "@/components/ui";
 import { Reveal } from "@/components/motion";
 import { Ecosystem } from "@/components/home/ecosystem";
 import { SampleTest } from "@/components/assessment/sample-test";
 import { CoursesExplorer } from "@/components/courses-explorer";
 import { Steps } from "@/components/steps";
-import { Testimonials } from "@/components/testimonials";
 import { Faq } from "@/components/faq";
 import { domains, techStack } from "@/data/domains";
 
@@ -27,31 +26,6 @@ const pipeline = [
   {
     title: "Standardized Assessment & Evaluation",
     text: "Proctored benchmark tests and verifiable credentials prove the outcome to employers.",
-  },
-];
-
-// NOTE: quotes are drafts. Replace with the original approved testimonial text before going live.
-const testimonials = [
-  {
-    quote:
-      "The Center of Excellence gave our students hands-on cloud and AI labs on campus and gave our faculty a structured path to stay current with industry.",
-    name: "Dr. K. Ramanathan",
-    role: "Dean of Academic Affairs & Training",
-    org: "Apex Engineering Institute",
-  },
-  {
-    quote:
-      "The onboarding bootcamp was co-designed around our own stack. New hires reached productive contribution noticeably faster than our previous cohorts.",
-    name: "Ananya Deshmukh",
-    role: "Head of Talent Development & L&D",
-    org: "Global Enterprise Solutions",
-  },
-  {
-    quote:
-      "Live mentor code reviews and real capstone projects made the difference. I walked into interviews with work I could actually show and explain.",
-    name: "Rahul Verma",
-    role: "Software Development Engineer",
-    org: "CEL Alumni (2025 Cohort)",
   },
 ];
 
@@ -83,14 +57,6 @@ export default function Home() {
       <div className="container-x">
         <Marquee label="Technologies & domains across our ecosystem" items={techStack} />
         <Marquee items={domains} reverse />
-        <StatsBand
-          stats={[
-            { value: "50+", label: "Academic & Institutional MoUs" },
-            { value: "100+", label: "Industry Practical Lab Modules" },
-            { value: "8+", label: "Specialized Tech Curricula" },
-            { value: "10,000+", label: "Assessments Conducted" },
-          ]}
-        />
       </div>
 
       <Section id="verticals">
@@ -120,7 +86,7 @@ export default function Home() {
           <SectionHeading
             align="left"
             eyebrow="Find your next step"
-            title={<>Explore our <span className="text-gradient">programs</span></>}
+            title={<>Explore our <span className="text-gradient">online courses</span></>}
             sub="Practical, instructor-led programs with live labs, capstone projects and verifiable credentials."
           />
           <Reveal>
@@ -148,22 +114,14 @@ export default function Home() {
         <SampleTest ctaHref="/assessment-platform#assessment-demo" />
       </Section>
 
-      <Section id="testimonials">
-        <SectionHeading
-          eyebrow="Testimonials"
-          title={<>Endorsed by Deans, L&amp;D Heads <span className="text-gradient">&amp; Alumni</span></>}
-        />
-        <Testimonials items={testimonials} />
-      </Section>
-
-      <Section id="faq" className="bg-surface-2/50">
+      <Section id="faq">
         <SectionHeading eyebrow="FAQ" title={<>Frequently asked <span className="text-gradient">questions</span></>} />
         <Faq items={faqs} />
       </Section>
 
       <CtaBand
         eyebrow="Start Your Partnership"
-        title="Empower Your Students & Teams with Future-Ready Competencies"
+        title="Empower Your Students or Corporate Teams with Future-Ready Competencies"
         sub="Talk to our institutional desk about a CoE, campus placement program, enterprise pilot or assessment rollout."
         primary={{ label: "Request Institutional Proposal", href: "/contact" }}
         secondary={{ label: "View Course Directory", href: "/courses" }}

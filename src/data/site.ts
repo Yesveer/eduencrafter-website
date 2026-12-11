@@ -2,7 +2,9 @@ export const site = {
   name: "EduEncrafters",
   tagline: "Technology-Enabled Education & Workforce Solutions",
   email: "partnerships@eduencrafters.com",
-  phone: "+91 120 488 2900",
+  phone: "011 4363 4116",
+  /** for tel: links */
+  phoneHref: "+911143634116",
   address:
     "318/2, Shivalaya Road, Tyagi Farm, Block A1, Dr Ambedkar Colony, Chhatarpur, New Delhi - 110074",
   hours: "Mon – Sat: 9:00 AM – 6:30 PM IST",
@@ -72,31 +74,22 @@ export const footerCols = [
 
 export const offices = [
   {
-    city: "Bengaluru",
-    role: "Technology & CoE Hub",
-    address:
-      "Tower B, 7th Floor, Embassy TechVillage, Outer Ring Road, Devarabeesanahalli, Bengaluru, Karnataka 560103",
-    phone: "+91 80 4920 8800",
-    email: "bengaluru@eduencrafters.com",
-    hours: "Mon – Sat · 9:00 AM – 7:00 PM IST",
-  },
-  {
     city: "Delhi NCR",
-    role: "Academic Partnerships",
+    role: "Head Office · Academic & Enterprise Partnerships",
     address:
       "318/2, Shivalaya Road, Tyagi Farm, Block A1, Dr Ambedkar Colony, Chhatarpur, New Delhi - 110074",
-    phone: "+91 120 488 2900",
-    email: "delhi.partnerships@eduencrafters.com",
-    hours: "Mon – Fri · 9:30 AM – 6:30 PM IST",
-  },
-  {
-    city: "Hyderabad",
-    role: "Assessment & Enterprise Training",
-    address: "Level 4, Cyber Gateway, Hitec City, Madhapur, Hyderabad, Telangana 500081",
-    phone: "+91 40 6810 5400",
-    email: "hyderabad@eduencrafters.com",
-    hours: "Mon – Fri · 9:00 AM – 6:30 PM IST",
+    phone: "011 4363 4116",
+    phoneHref: "+911143634116",
+    email: "partnerships@eduencrafters.com",
+    hours: "Mon – Sat · 9:00 AM – 6:30 PM IST",
   },
 ];
+
+/** Google Maps for the Delhi office (embed needs no API key). */
+const mapQuery = encodeURIComponent("318/2 Shivalaya Road, Tyagi Farm, Dr Ambedkar Colony, Chhatarpur, New Delhi 110074");
+export const officeMap = {
+  embed: `https://www.google.com/maps?q=${mapQuery}&output=embed`,
+  open: `https://www.google.com/maps/search/?api=1&query=${mapQuery}`,
+};
 
 export const intakeOptions = ["50 – 150", "151 – 300", "301 – 600", "601 – 1,200", "1,200+"];

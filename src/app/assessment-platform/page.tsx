@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Check, Clock, Code2, FileBarChart2, Library, ListChecks, ScanFace, X, PhoneCall, MonitorPlay, FlaskConical, Rocket } from "lucide-react";
-import { CtaBand, PageHero, PillarGrid, StatsBand } from "@/components/blocks";
+import { CtaBand, PageHero, PillarGrid } from "@/components/blocks";
 import { ButtonLink, Section, SectionHeading } from "@/components/ui";
 import { Faq } from "@/components/faq";
 import { LeadForm } from "@/components/lead-form";
@@ -73,17 +73,6 @@ export default function AssessmentPage() {
         badges={["Face Track", "Audio Lock", "Tab Guard", "Auto-graded coding"]}
         visual={<AssessmentVisual />}
       />
-
-      <div className="container-x pb-6">
-        <StatsBand
-          stats={[
-            { value: "500K+", label: "Assessments Delivered" },
-            { value: "99.98%", label: "Platform Uptime" },
-            { value: "45+", label: "Programming Languages" },
-            { value: "<2 sec", label: "Automated Code Evaluation" },
-          ]}
-        />
-      </div>
 
       <SectionNav items={navItems} />
 

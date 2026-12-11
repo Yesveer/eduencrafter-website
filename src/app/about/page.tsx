@@ -1,20 +1,13 @@
 import type { Metadata } from "next";
-import { Compass, Eye, Handshake, RefreshCw, Scale, Target, Wrench, X, Check } from "lucide-react";
+import { BookOpen, Compass, Eye, Hammer, Handshake, RefreshCw, Scale, Target, TrendingUp, Users, Wrench, X, Check } from "lucide-react";
 import { PageHero, PillarGrid, CtaBand } from "@/components/blocks";
-import { Section, SectionHeading, Initials } from "@/components/ui";
+import { Section, SectionHeading } from "@/components/ui";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: "Bridging the chasm between academic degrees and industry reality.",
+  description: "Encrafting a better future through education: an integrated ecosystem connecting education, technology, learning, assessment and employment.",
 };
-
-const leaders = [
-  { name: "Dr. Arvind Swaminathan", role: "Managing Director & Chief Academic Officer", years: "22+ years" },
-  { name: "Manish K. Saxena", role: "Chief Executive Officer & Co-Founder", years: "18+ years" },
-  { name: "Radhika Sen", role: "Head of Institutional Partnerships & CoE", years: "14+ years" },
-  { name: "Karan Johar", role: "VP of Engineering & Assessment Platforms" },
-];
 
 const compare = {
   old: ["Theory-heavy classroom lectures", "Shared or simulated lab access", "One final exam, if any", "Certificates that are hard to verify"],
@@ -25,26 +18,37 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="Who We Are & What We Stand For"
-        title="Bridging the Chasm Between Academic Degrees & Industry Reality"
-        highlight="Industry Reality"
-        sub="We partner with universities, enterprises and learners to turn academic potential into job-ready capability through applied, practitioner-led education."
+        eyebrow="About EduEncrafters"
+        title="Encrafting a Better Future Through Education"
+        highlight="Better Future"
+        sub="Education is evolving. The expectations of employers, advancements in technology and changing workforce requirements are transforming how individuals learn and prepare for professional careers."
         primary={{ label: "Explore CoE Model", href: "/coe" }}
         secondary={{ label: "Corporate Solutions", href: "/corporate-partnerships" }}
         badges={["Est. 2019", "ISO 9001:2015 & Industry Aligned"]}
-        stats={[
-          { value: "50+", label: "University MoUs Signed" },
-          { value: "40+", label: "Corporate Clients Served" },
-          { value: "25,000+", label: "Learners & Associates Trained" },
-          { value: "100%", label: "Practitioner-Led Pedagogy" },
-        ]}
       />
 
       <Section>
+        <SectionHeading eyebrow="Who We Are" title={<>More than <span className="text-gradient">academic qualifications</span></>} />
+        <Reveal className="mx-auto mt-10 max-w-3xl space-y-5 text-center text-lg leading-relaxed text-muted">
+          <p>
+            At EduEncrafters, we believe that education must extend beyond academic qualifications. It must equip individuals with
+            relevant technical knowledge, practical competencies, professional skills and exposure to real-world industry requirements.
+          </p>
+          <p>
+            We aim to create an <span className="font-semibold text-fg">integrated ecosystem connecting education, technology, learning, assessment and employment.</span>
+          </p>
+          <p>
+            Through institutional partnerships, corporate engagement and technology-enabled learning initiatives, we work towards
+            helping educational institutions strengthen their academic and employability outcomes.
+          </p>
+        </Reveal>
+      </Section>
+
+      <Section className="bg-surface-2/50">
         <Stagger className="grid gap-6 md:grid-cols-2">
           {[
-            { icon: Target, title: "Our Mission", text: "To close the gap between what academia teaches and what industry needs, through applied, practitioner-led training, real lab infrastructure and transparent assessment." },
-            { icon: Eye, title: "Our Vision", text: "To be the most trusted institutional education and workforce solutions partner in the Indo-Pacific region." },
+            { icon: Eye, title: "Our Vision", text: "To become a trusted education and talent-development organisation, enabling institutions and individuals to thrive in a technology-driven and industry-connected world." },
+            { icon: Target, title: "Our Mission", text: "To bridge the gap between education and employment by integrating technology, skill development, assessment, industry partnerships and career opportunities into a connected ecosystem." },
           ].map((b) => (
             <StaggerItem key={b.title}>
               <div className="spin-border relative h-full overflow-hidden rounded-3xl border border-line bg-surface p-8 sm:p-10">
@@ -56,6 +60,22 @@ export default function AboutPage() {
             </StaggerItem>
           ))}
         </Stagger>
+      </Section>
+
+      <Section>
+        <SectionHeading
+          eyebrow="Our Approach"
+          title={<>Learn. Build. Grow. <span className="text-gradient">Together.</span></>}
+          sub="Four steps that connect learning with real careers."
+        />
+        <PillarGrid
+          items={[
+            { icon: BookOpen, tag: "Learn", title: "Develop relevant knowledge", text: "Develop relevant knowledge and professional capabilities." },
+            { icon: Hammer, tag: "Build", title: "Apply it in practice", text: "Strengthen competencies through practical learning and application." },
+            { icon: TrendingUp, tag: "Grow", title: "Connect to careers", text: "Connect learning with industry exposure and career development." },
+            { icon: Users, tag: "Together", title: "Partner across sectors", text: "Build meaningful partnerships across academia, technology and industry." },
+          ]}
+        />
       </Section>
 
       <Section className="bg-surface-2/50">
@@ -104,25 +124,6 @@ export default function AboutPage() {
       </Section>
 
       <Section className="bg-surface-2/50">
-        <SectionHeading eyebrow="Leadership & Faculty" title={<>The people <span className="text-gradient">behind the mission</span></>} />
-        <Stagger className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {leaders.map((l) => (
-            <StaggerItem key={l.name}>
-              <div className="spin-border group h-full rounded-3xl border border-line bg-surface p-7 text-center transition-transform hover:-translate-y-1.5">
-                <div className="relative mx-auto w-fit">
-                  <span className="absolute inset-0 animate-pulse-ring rounded-full bg-brand/25" />
-                  <Initials name={l.name} className="relative size-20 text-xl" />
-                </div>
-                <h3 className="mt-5 font-display text-lg font-bold">{l.name}</h3>
-                <p className="mt-1 text-sm text-muted">{l.role}</p>
-                {l.years && <p className="mt-3 inline-block rounded-full bg-brand/10 px-3 py-1 text-xs font-semibold text-brand">{l.years}</p>}
-              </div>
-            </StaggerItem>
-          ))}
-        </Stagger>
-      </Section>
-
-      <Section>
         <Reveal>
           <div className="mx-auto flex max-w-4xl flex-col items-center gap-5 rounded-3xl border border-line bg-surface p-8 text-center sm:p-12">
             <Compass className="size-10 animate-spin-slow text-brand" />

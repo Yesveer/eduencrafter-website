@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Check, FileSignature, Handshake, PhoneCall, Rocket, X } from "lucide-react";
-import { CtaBand, Marquee, PageHero, StatsBand } from "@/components/blocks";
+import { CtaBand, Marquee, PageHero } from "@/components/blocks";
 import { Section, SectionHeading } from "@/components/ui";
 import { Faq } from "@/components/faq";
 import { LeadForm } from "@/components/lead-form";
@@ -66,14 +66,6 @@ export default function CorporatePage() {
       />
 
       <div className="container-x pb-4">
-        <StatsBand
-          stats={[
-            { value: "65%", label: "Faster Developer Time-to-Productivity" },
-            { value: "40+", label: "Global Enterprises Upskilled" },
-            { value: "100%", label: "Enterprise Stack Customization" },
-            { value: "4.9 / 5", label: "Executive L&D Net Promoter Score" },
-          ]}
-        />
         <Marquee
           label="Enterprise tracks across"
           items={["Cloud", "DevOps & SRE", "Generative AI", "Machine Learning", "Data Engineering", "Cybersecurity", "Full Stack", "IoT", "Robotics", "Embedded Systems", "Platform Engineering", "MLOps"]}

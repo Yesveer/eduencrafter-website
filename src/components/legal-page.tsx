@@ -1,10 +1,13 @@
 import { Aurora } from "./ui";
 import { Reveal } from "./motion";
 
-export type LegalSection = { title: string; body: string };
+/** `body`: one or more paragraphs. `bullets`: optional list shown after the first paragraph. `after`: paragraphs after the list. */
+export type LegalSection = { title: string; body: string | string[]; bullets?: string[]; after?: string[] };
 
-/** NOTE: section bodies are short summaries of the original pages. Replace with the client's approved legal text. */
-export function LegalPage({ title, meta, sections }: { title: string; meta: string; sections: LegalSection[] }) {
+const paras = (b: string | string[]) => (Array.isArray(b) ? b : [b]);
+
+/** NOTE: the policy text is an original draft written for EduEncrafters. Have it reviewed by the client's legal counsel before going live. */
+export function LegalPage({ title, meta, intro, sections }: { title: string; meta: string; intro?: string; sections: LegalSection[] }) {
   return (
     <>
       <section className="relative overflow-hidden pb-10 pt-32 sm:pt-36">
@@ -13,6 +16,7 @@ export function LegalPage({ title, meta, sections }: { title: string; meta: stri
           <Reveal>
             <h1 className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">{title}</h1>
             <p className="mt-4 text-sm text-muted">{meta}</p>
+            {intro && <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted">{intro}</p>}
           </Reveal>
         </div>
       </section>
@@ -36,7 +40,22 @@ export function LegalPage({ title, meta, sections }: { title: string; meta: stri
                   <span className="mr-2 text-brand">{i + 1}.</span>
                   {s.title}
                 </h2>
-                <p className="mt-3 leading-relaxed text-muted">{s.body}</p>
+                {paras(s.body).map((p, k) => (
+                  <p key={k} className="mt-3 leading-relaxed text-muted">{p}</p>
+                ))}
+                {s.bullets && (
+                  <ul className="mt-4 space-y-2.5">
+                    {s.bullets.map((b) => (
+                      <li key={b} className="flex gap-3 leading-relaxed text-muted">
+                        <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-brand" />
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {s.after?.map((p, k) => (
+                  <p key={k} className="mt-3 leading-relaxed text-muted">{p}</p>
+                ))}
               </section>
             </Reveal>
           ))}

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageHero, CtaBand, StatsBand } from "@/components/blocks";
+import { PageHero, CtaBand } from "@/components/blocks";
 import { CoursesExplorer } from "@/components/courses-explorer";
 import { CourseDeck } from "@/components/course-deck";
 import { ProgramFinder } from "@/components/program-finder";
@@ -24,17 +24,6 @@ export default function CoursesPage() {
         badges={["Live online", "Cloud sandboxes", "Capstone projects", "Verifiable credentials"]}
         visual={<CourseDeck />}
       />
-
-      <div className="container-x">
-        <StatsBand
-          stats={[
-            { value: "8", label: "Industry-aligned tracks" },
-            { value: "100+", label: "Practical lab modules" },
-            { value: "12–20", label: "Weeks per program" },
-            { value: "100%", label: "Live online delivery" },
-          ]}
-        />
-      </div>
 
       <Section id="all-programs">
         <SectionHeading

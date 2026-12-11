@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Award, BookOpenCheck, FlaskConical, Presentation, PhoneCall, Search, FileSignature, Rocket } from "lucide-react";
-import { PageHero, PillarGrid, CtaBand, StatsBand } from "@/components/blocks";
+import { PageHero, PillarGrid, CtaBand } from "@/components/blocks";
 import { CoeConfigurator, CoeHeroVisual, RoiToggle } from "@/components/coe/coe-visuals";
 import { Section, SectionHeading } from "@/components/ui";
 import { Steps } from "@/components/steps";
@@ -52,17 +52,6 @@ export default function CoePage() {
         note="CoE frameworks are designed to support NBA, NAAC and AICTE industry-alignment criteria. Subject to authorized partnership status and approved branding."
         visual={<CoeHeroVisual />}
       />
-
-      <div className="container-x">
-        <StatsBand
-          stats={[
-            { value: "30+", label: "Academic Campuses Empowered" },
-            { value: "500+", label: "Faculty Members Enabled" },
-            { value: "15,000+", label: "Students Trained Annually" },
-            { value: "100%", label: "Hands-on Sandbox Access" },
-          ]}
-        />
-      </div>
 
       <Section id="pillars">
         <SectionHeading

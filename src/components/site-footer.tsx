@@ -17,7 +17,7 @@ export function SiteFooter() {
           <ul className="space-y-3 text-sm text-muted">
             <li className="flex gap-3"><MapPin className="mt-0.5 size-4 shrink-0 text-brand" />{site.address}</li>
             <li className="flex gap-3"><Mail className="size-4 shrink-0 text-brand" /><a className="hover:text-fg" href={`mailto:${site.email}`}>{site.email}</a></li>
-            <li className="flex gap-3"><Phone className="size-4 shrink-0 text-brand" /><a className="hover:text-fg" href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a></li>
+            <li className="flex gap-3"><Phone className="size-4 shrink-0 text-brand" /><a className="hover:text-fg" href={`tel:${site.phoneHref}`}>{site.phone}</a></li>
             <li className="flex gap-3"><Clock className="size-4 shrink-0 text-brand" />{site.hours}</li>
           </ul>
         </div>
@@ -47,7 +47,7 @@ export function SiteFooter() {
             <p>© {2026} EduEncrafters. All rights reserved.</p>
             <div className="flex gap-5">
               <Link href="/privacy" className="hover:text-fg">Privacy Policy</Link>
-              <Link href="/terms" className="hover:text-fg">Terms of Service</Link>
+              <Link href="/terms" className="hover:text-fg">Terms &amp; Conditions</Link>
             </div>
           </div>
         </div>

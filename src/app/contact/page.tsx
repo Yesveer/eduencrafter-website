@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Clock, FileSignature, Mail, MapPin, Phone, Timer, UserCheck } from "lucide-react";
+import { Clock, ExternalLink, FileSignature, Mail, MapPin, Phone, Timer, UserCheck } from "lucide-react";
 import { Aurora, Eyebrow } from "@/components/ui";
 import { ContactTabs } from "@/components/contact-tabs";
-import { Reveal, Stagger, StaggerItem } from "@/components/motion";
-import { offices } from "@/data/site";
+import { Reveal } from "@/components/motion";
+import { officeMap, offices } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Contact Us",
-  description: "Connect with our institutional, enterprise and learner desks in Bengaluru, Delhi NCR and Hyderabad.",
+  description: "Connect with our institutional, enterprise and learner desks at our Delhi NCR office.",
 };
 
 export default function ContactPage() {
@@ -40,14 +40,10 @@ export default function ContactPage() {
               ))}
             </ul>
             <div className="mt-10 rounded-2xl border border-line bg-surface/70 p-5 backdrop-blur">
-              <div className="text-xs font-semibold uppercase tracking-wider text-muted">Pan-India Institutional Hubs</div>
-              <div className="mt-2 flex flex-wrap items-center gap-2 font-display font-bold">
-                {offices.map((o, i) => (
-                  <span key={o.city} className="flex items-center gap-2">
-                    {i > 0 && <span className="size-1.5 rounded-full bg-brand" />}
-                    {o.city}
-                  </span>
-                ))}
+              <div className="text-xs font-semibold uppercase tracking-wider text-muted">Call or write to us</div>
+              <div className="mt-2 flex flex-col gap-1.5 font-display font-bold sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4">
+                <a href={`tel:${offices[0].phoneHref}`} className="flex items-center gap-2 hover:text-brand"><Phone className="size-4 text-brand" />{offices[0].phone}</a>
+                <a href={`mailto:${offices[0].email}`} className="flex items-center gap-2 break-all hover:text-brand"><Mail className="size-4 shrink-0 text-brand" />{offices[0].email}</a>
               </div>
             </div>
           </Reveal>
@@ -61,33 +57,44 @@ export default function ContactPage() {
 
       <section className="container-x">
         <Reveal>
-          <h2 className="font-display text-3xl font-extrabold tracking-tight">Our offices</h2>
+          <h2 className="font-display text-3xl font-extrabold tracking-tight">Visit our office</h2>
         </Reveal>
-        <Stagger className="mt-8 grid gap-5 md:grid-cols-3">
-          {offices.map((o) => (
-            <StaggerItem key={o.city}>
-              <div className="spin-border group relative h-full overflow-hidden rounded-3xl border border-line bg-surface p-7 transition-transform hover:-translate-y-1.5">
-                <div className="flex items-center justify-between">
-                  <span className="relative grid size-12 place-items-center rounded-2xl bg-brand-gradient text-white">
-                    <span className="absolute inset-0 animate-pulse-ring rounded-2xl bg-brand/40" />
-                    <MapPin className="relative size-6" />
-                  </span>
-                  <span className="flex items-center gap-1.5 text-xs font-semibold text-emerald-500">
-                    <span className="size-1.5 animate-pulse rounded-full bg-emerald-500" /> Active Desk
-                  </span>
-                </div>
-                <h3 className="mt-5 font-display text-xl font-bold">{o.city}</h3>
-                <p className="text-sm font-medium text-brand">{o.role}</p>
-                <ul className="mt-5 space-y-3 text-sm text-muted">
-                  <li className="flex gap-3"><MapPin className="mt-0.5 size-4 shrink-0" />{o.address}</li>
-                  <li className="flex gap-3"><Phone className="size-4 shrink-0" /><a href={`tel:${o.phone.replace(/\s/g, "")}`} className="hover:text-fg">{o.phone}</a></li>
-                  <li className="flex gap-3"><Mail className="size-4 shrink-0" /><a href={`mailto:${o.email}`} className="break-all hover:text-fg">{o.email}</a></li>
-                  <li className="flex gap-3"><Clock className="size-4 shrink-0" />{o.hours}</li>
-                </ul>
+        <Reveal delay={0.1}>
+          <div className="mt-8 grid overflow-hidden rounded-3xl border border-line bg-surface lg:grid-cols-[1fr_1.6fr]">
+            <div className="relative p-7 sm:p-9">
+              <div className="flex items-center justify-between">
+                <span className="relative grid size-12 place-items-center rounded-2xl bg-brand-gradient text-white">
+                  <span className="absolute inset-0 animate-pulse-ring rounded-2xl bg-brand/40" />
+                  <MapPin className="relative size-6" />
+                </span>
+                <span className="flex items-center gap-1.5 text-xs font-semibold text-emerald-500">
+                  <span className="size-1.5 animate-pulse rounded-full bg-emerald-500" /> Active Desk
+                </span>
               </div>
-            </StaggerItem>
-          ))}
-        </Stagger>
+              <h3 className="mt-5 font-display text-2xl font-bold">{offices[0].city}</h3>
+              <p className="text-sm font-medium text-brand">{offices[0].role}</p>
+              <ul className="mt-6 space-y-4 text-sm text-muted">
+                <li className="flex gap-3"><MapPin className="mt-0.5 size-4 shrink-0 text-brand" />{offices[0].address}</li>
+                <li className="flex gap-3"><Phone className="size-4 shrink-0 text-brand" /><a href={`tel:${offices[0].phoneHref}`} className="hover:text-fg">{offices[0].phone}</a></li>
+                <li className="flex gap-3"><Mail className="size-4 shrink-0 text-brand" /><a href={`mailto:${offices[0].email}`} className="break-all hover:text-fg">{offices[0].email}</a></li>
+                <li className="flex gap-3"><Clock className="size-4 shrink-0 text-brand" />{offices[0].hours}</li>
+              </ul>
+              <a href={officeMap.open} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center gap-2 rounded-full bg-accent-gradient px-5 py-2.5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5">
+                Get directions <ExternalLink className="size-4" />
+              </a>
+            </div>
+            <div className="relative min-h-[320px] border-t border-line lg:border-l lg:border-t-0">
+              <iframe
+                title={`Map: EduEncrafters office, ${offices[0].city}`}
+                src={officeMap.embed}
+                className="absolute inset-0 size-full"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+            </div>
+          </div>
+        </Reveal>
       </section>
     </>
   );
