@@ -1,129 +1,154 @@
 import type { Metadata } from "next";
-import { Award, BookOpenCheck, FlaskConical, Presentation, PhoneCall, Search, FileSignature, Rocket } from "lucide-react";
+import { BookOpenCheck, Building2, FlaskConical, Hammer, Info, Lightbulb, Presentation, Rocket, Target, Users } from "lucide-react";
 import { PageHero, PillarGrid, CtaBand } from "@/components/blocks";
-import { CoeConfigurator, CoeHeroVisual, RoiToggle } from "@/components/coe/coe-visuals";
+import { CoeTechVisual } from "@/components/coe/coe-tech-visual";
+import { coeAreas } from "@/data/coe";
 import { Section, SectionHeading } from "@/components/ui";
-import { Steps } from "@/components/steps";
+import { Reveal, Stagger, StaggerItem } from "@/components/motion";
 import { LeadForm } from "@/components/lead-form";
-import { FormWithSteps } from "@/components/form-section";
 import { baseFields } from "@/data/forms";
 import { intakeOptions, site } from "@/data/site";
 
+/*
+ * Copy source: "EduEncrafters – Website Content – 9 Dec", sections 3A (Centre of Excellence) and 5
+ * (Centre of Excellence – Technology & Innovation). Earlier copy that went beyond the approved content
+ * (8-week setup roadmap, next-step process, accreditation and certification claims, lab configurator)
+ * was removed in line with the client's confidentiality guideline; it remains in git history and the
+ * unused components stay in src/components/coe/coe-visuals.tsx.
+ */
+
 export const metadata: Metadata = {
-  title: "Center of Excellence (CoE)",
-  description: "Establish an industry-certified Center of Excellence with Cloud, AI and DevOps labs in your campus.",
+  title: "Centre of Excellence (CoE)",
+  description:
+    "Industry-oriented Centres of Excellence for educational institutions: technology-focused learning environments that connect academic learning with practical technology applications.",
 };
 
-const roi = {
-  institution: [
-    "Stronger NAAC, NBA and NIRF documentation for industry alignment",
-    "Industry-grade Cloud, AI and DevOps lab infrastructure on campus",
-    "Upskilled faculty through structured enablement programs",
-    "Joint certification programs that strengthen institutional brand",
-    "Research and innovation incubation opportunities",
-  ],
-  students: [
-    "Hands-on sandbox access to real cloud and AI tooling",
-    "Industry-aligned curricula alongside the degree",
-    "Verifiable certifications recognised by recruiters",
-    "Capstone projects for a portfolio that stands out",
-    "Better preparation for campus recruitment drives",
-  ],
-};
-
-// NOTE: next-step wording is a draft. Confirm the process with the client.
-const nextSteps = [
-  { icon: PhoneCall, title: "Response within 24 hours", text: "Our institutional desk reviews your requirements and schedules a call." },
-  { icon: Search, title: "Institutional needs audit", text: "We understand your programs, intake, existing labs and accreditation goals." },
-  { icon: FileSignature, title: "MoU & lab blueprint", text: "You receive a tailored CoE proposal, lab blueprint and draft MoU." },
-  { icon: Rocket, title: "Lab setup & faculty enablement", text: "We provision the labs, train your faculty and launch the first cohort." },
+const philosophy = [
+  { icon: Building2, title: "Technology-oriented learning environments." },
+  { icon: BookOpenCheck, title: "Industry-relevant curriculum and learning pathways." },
+  { icon: Hammer, title: "Hands-on exercises and practical exposure." },
+  { icon: Presentation, title: "Faculty development and enablement." },
+  { icon: FlaskConical, title: "Project-based learning." },
+  { icon: Lightbulb, title: "Technology awareness and innovation initiatives." },
+  { icon: Rocket, title: "Opportunities for professional skill development." },
 ];
 
 export default function CoePage() {
   return (
     <>
       <PageHero
-        eyebrow="Institutional Infrastructure & Innovation"
-        title="Establish an Industry-Certified Center of Excellence (CoE) in Your Campus"
-        highlight="Center of Excellence (CoE)"
-        sub="Bring advanced Cloud, AI and DevOps labs, faculty enablement and joint certification programs to your institution, set up in about 8 weeks."
+        eyebrow="Centre of Excellence – Technology & Innovation"
+        title="Building the Technology Ecosystem of Tomorrow"
+        highlight="Technology Ecosystem"
+        sub="Industry-Oriented Centres of Excellence for Educational Institutions. EduEncrafters supports institutions in establishing technology-focused Centres of Excellence that connect academic learning with practical technology applications."
         primary={{ label: "Request Institutional Proposal", href: "#coe-proposal" }}
-        secondary={{ label: "Talk to our CoE desk", href: "/contact?type=college" }}
-        note="CoE frameworks are designed to support NBA, NAAC and AICTE industry-alignment criteria. Subject to authorized partnership status and approved branding."
-        visual={<CoeHeroVisual />}
+        secondary={{ label: "Key Technology Areas", href: "#technology-areas" }}
+        note="Technology is reshaping industries, business models and professional roles. Educational institutions must continuously evolve their learning environments to prepare students for this transformation."
+        visual={<CoeTechVisual />}
       />
 
-      <Section id="pillars">
+      <Section id="pillars" className="bg-surface-2/50">
         <SectionHeading
-          eyebrow="The framework"
-          title={<>The Four Pillars of an <span className="text-gradient">Institutional CoE</span></>}
+          eyebrow="Our CoE Philosophy"
+          title={<>What an EduEncrafters <span className="text-gradient">Centre of Excellence</span> stands for</>}
+          sub="We support educational institutions in developing industry-oriented Centres of Excellence that promote technology education, practical learning and innovation."
         />
-        <PillarGrid
-          items={[
-            { icon: FlaskConical, title: "Advanced Lab Infrastructure", text: "Cloud, AI and DevOps lab environments with sandbox provisioning for every student." },
-            { icon: Presentation, title: "Faculty Enablement (FDP)", text: "Structured faculty development so your own team can deliver industry-grade content." },
-            { icon: BookOpenCheck, title: "Industry-Aligned Curricula", text: "Curricula mapped to current roles and technologies, integrated with your academic calendar." },
-            { icon: Award, title: "Verifiable Certifications", text: "Joint institutional certifications that students can share and recruiters can verify." },
-          ]}
-        />
+        <Stagger className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {philosophy.map((p, i) => (
+            <StaggerItem key={p.title} className={i === philosophy.length - 1 ? "sm:col-span-2 lg:col-span-1" : ""}>
+              <div className="spin-border group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-surface p-6 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_24px_60px_-24px_rgb(var(--glow)/0.45)]">
+                <div className="flex items-start justify-between">
+                  <span className="grid size-12 place-items-center rounded-2xl bg-brand-gradient text-white shadow-lg animate-float" style={{ animationDelay: `${-i * 1.1}s` }}>
+                    <p.icon className="size-6" />
+                  </span>
+                  <span className="font-display text-3xl font-extrabold text-line transition-colors group-hover:text-brand/25">{String(i + 1).padStart(2, "0")}</span>
+                </div>
+                <h3 className="mt-6 font-display text-lg font-bold leading-snug">{p.title}</h3>
+              </div>
+            </StaggerItem>
+          ))}
+        </Stagger>
       </Section>
 
-      <Section id="configurator" className="bg-surface-2/50">
+      <Section id="technology-areas">
         <SectionHeading
-          eyebrow="Design your CoE"
-          title={<>Configure your <span className="text-gradient">Center of Excellence</span></>}
-          sub="Pick the lab focus areas and your intake. Watch the floor plan and certification tracks update."
+          eyebrow="Technology & Institutional Development"
+          title={<>Key <span className="text-gradient">technology areas</span></>}
+          sub="Our CoE initiatives focus on emerging and industry-relevant technology domains."
         />
-        <CoeConfigurator />
+        <PillarGrid cols={4} items={coeAreas.map((a) => ({ icon: a.icon, title: a.label }))} />
+        <Reveal className="mt-12">
+          <div className="relative mx-auto flex max-w-4xl flex-col items-center gap-4 overflow-hidden rounded-3xl bg-brand-gradient animate-gradient p-8 text-center text-white shadow-[0_30px_60px_-30px_rgb(var(--glow)/0.8)] sm:p-10">
+            <div aria-hidden className="absolute inset-y-0 left-0 w-1/3 animate-shine bg-white/10" />
+            <span className="relative grid size-12 place-items-center rounded-2xl bg-white/20">
+              <Target className="size-6" />
+            </span>
+            <div className="relative text-xs font-semibold uppercase tracking-[0.16em] text-white/80">Our objective</div>
+            <p className="relative font-display text-xl font-bold leading-snug sm:text-2xl">
+              To create an environment where students and faculty can explore, learn and apply technologies relevant to the evolving digital economy.
+            </p>
+          </div>
+        </Reveal>
       </Section>
 
-      <Section id="roadmap">
-        <SectionHeading
-          eyebrow="CoE Setup Roadmap"
-          title={<>From audit to launch <span className="text-gradient">within 8 weeks</span></>}
-        />
-        <Steps
-          steps={[
-            { when: "Weeks 1–2", title: "Institutional Needs Audit" },
-            { when: "Weeks 3–4", title: "Formal MoU & Lab Blueprint" },
-            { when: "Weeks 5–6", title: "Lab Setup & Sandbox Provisioning" },
-            { when: "Weeks 7–8", title: "Faculty Enablement Program" },
-            { when: "Ongoing Semester", title: "Student Cohort Launch & Capstones" },
-          ]}
-        />
-      </Section>
-
-      <Section className="bg-surface-2/50">
-        <SectionHeading eyebrow="Outcomes" title={<>Measurable <span className="text-gradient">Return on Investment</span></>} />
-        <RoiToggle institution={roi.institution} students={roi.students} />
-      </Section>
-
-      <Section id="coe-proposal">
-        <FormWithSteps
-          sub="From your enquiry to a running Center of Excellence."
-          steps={nextSteps}
-          form={
+      <Section id="coe-proposal" className="bg-surface-2/50">
+        <div className="grid items-start gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-14">
+          <Reveal>
+            <div className="text-xs font-semibold uppercase tracking-[0.16em] text-brand">Centre of Excellence</div>
+            <h2 className="mt-3 font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
+              Connect academic learning with <span className="text-gradient">practical technology applications</span>.
+            </h2>
+            <p className="mt-5 leading-relaxed text-muted">
+              Tell us about your institution and the technology areas you want to focus on. Our institutional team will get in touch to discuss a
+              Centre of Excellence for your campus.
+            </p>
+            <div className="mt-8 rounded-3xl border border-line bg-surface p-6">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted">
+                <Users className="size-4 text-brand" /> For institutional decision-makers
+              </div>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {["College Management", "Principals & Directors", "Deans & HODs", "Academic Leaders"].map((t) => (
+                  <span key={t} className="rounded-full bg-brand/10 px-3 py-1.5 text-xs font-semibold text-brand">{t}</span>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+          <Reveal delay={0.1}>
             <LeadForm
-              title="Request a Custom CoE Proposal & MoU Blueprint"
-              sub="Tell us about your institution. Our CoE team will share a tailored proposal."
+              title="Request a Centre of Excellence Proposal"
+              sub="Share a few details and our institutional team will get in touch."
               to={site.email}
               subject="CoE Proposal Request"
               submitLabel="Submit Institutional CoE Inquiry"
               fields={[
                 ...baseFields(),
                 { name: "intake", label: "Estimated Annual Student Intake", type: "select", options: intakeOptions },
-                { name: "note", label: "Specific Lab Focus / Requirement Note", type: "textarea" },
+                { name: "interest", label: "Technology Area of Interest", type: "select", options: [...coeAreas.map((a) => a.label), "Not sure yet"] },
+                { name: "note", label: "Requirement Note (optional)", type: "textarea", full: true },
               ]}
             />
-          }
-        />
+          </Reveal>
+        </div>
+      </Section>
+
+      <Section>
+        <Reveal>
+          <p className="mx-auto flex max-w-4xl gap-3 rounded-2xl border border-line bg-surface-2/60 px-5 py-4 text-sm leading-relaxed text-muted">
+            <Info className="mt-0.5 size-4 shrink-0 text-brand" />
+            <span>
+              The Centre of Excellence concept draws on established industry-academia collaboration approaches, including curriculum integration,
+              experiential learning, faculty enablement and technology-based practical learning. It does not imply an existing IBM partnership or
+              endorsement.
+            </span>
+          </p>
+        </Reveal>
       </Section>
 
       <CtaBand
-        title="Explore campus placement programs too"
-        sub="Pair your CoE with bootcamps, mock interviews and faculty development for placement season."
-        primary={{ label: "Campus Training & Placement", href: "/college-partnerships" }}
-        secondary={{ label: "Contact us", href: "/contact?type=college" }}
+        title="Explore more for your campus"
+        sub="Pair a Centre of Excellence with Placement & Industry Connect or Digital Campus 365."
+        primary={{ label: "Placement & Industry Connect", href: "/placement-industry-connect" }}
+        secondary={{ label: "Digital Campus 365", href: "/digital-campus-365" }}
       />
     </>
   );

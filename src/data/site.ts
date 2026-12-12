@@ -24,11 +24,13 @@ export const nav = [
   },
   {
     label: "College",
-    href: "/college-partnerships",
-    match: ["/college-partnerships", "/coe"],
+    href: "/placement-industry-connect",
+    match: ["/placement-industry-connect", "/digital-campus-365", "/coe"],
     children: [
-      { label: "Campus Training & Placement", href: "/college-partnerships", desc: "Bootcamps, mock interviews, FDP" },
-      { label: "Center of Excellence (CoE)", href: "/coe", desc: "Industry labs inside your campus" },
+      { label: "Placement & Industry Connect", href: "/placement-industry-connect", desc: "Employability, industry & placement support" },
+      { label: "Digital Campus 365", href: "/digital-campus-365", desc: "Integrated digital campus programme" },
+      // { label: "Campus Training & Placement", href: "/college-partnerships", desc: "Bootcamps, mock interviews, FDP" }, // page disabled
+      { label: "Centre of Excellence (CoE)", href: "/coe", desc: "Industry-oriented technology CoEs" },
     ],
   },
   { label: "Corporate", href: "/corporate-partnerships" },
@@ -53,9 +55,11 @@ export const footerCols = [
   {
     title: "College Partnerships",
     links: [
-      { label: "Center of Excellence (CoE)", href: "/coe" },
-      { label: "Campus Training & Placement", href: "/college-partnerships" },
-      { label: "Pre-Placement Bootcamps", href: "/college-partnerships#pillars" },
+      { label: "Centre of Excellence (CoE)", href: "/coe" },
+      { label: "Placement & Industry Connect", href: "/placement-industry-connect" },
+      { label: "Digital Campus 365", href: "/digital-campus-365" },
+      // { label: "Campus Training & Placement", href: "/college-partnerships" }, // page disabled
+      // { label: "Pre-Placement Bootcamps", href: "/college-partnerships#pillars" }, // page disabled
       { label: "Faculty Enablement (FDP)", href: "/coe#pillars" },
       { label: "Institutional MoU Inquiry", href: "/contact?type=college" },
     ],

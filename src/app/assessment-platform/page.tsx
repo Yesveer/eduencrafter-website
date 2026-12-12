@@ -231,7 +231,7 @@ export default function AssessmentPage() {
 
       <CtaBand
         title="Use assessments to drive placement outcomes"
-        primary={{ label: "Campus Training & Placement", href: "/college-partnerships" }}
+        primary={{ label: "Placement & Industry Connect", href: "/placement-industry-connect" }}
         secondary={{ label: "Corporate Solutions", href: "/corporate-partnerships" }}
       />
     </>

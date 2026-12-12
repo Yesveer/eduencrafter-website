@@ -1,3 +1,10 @@
+/*
+ * DISABLED ("commented out"): the leading underscore in this folder name (_college-partnerships) keeps
+ * Next.js from serving it as a route. /college-partnerships now redirects to /placement-industry-connect
+ * (see next.config.ts). To bring the page back, rename the folder to "college-partnerships" and remove
+ * that redirect. It was taken offline because it describes internal methodology (pipeline stages,
+ * diagnostic assessment, cohort segmentation), which the client's confidentiality guideline excludes.
+ */
 import type { Metadata } from "next";
 import { PhoneCall, Users, ClipboardCheck, Rocket } from "lucide-react";
 import { PageHero, CtaBand } from "@/components/blocks";
