@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageHero, CtaBand } from "@/components/blocks";
-import { CoursesExplorer } from "@/components/courses-explorer";
+import { CourseCatalog } from "@/components/course-catalog";
 import { CourseDeck } from "@/components/course-deck";
 import { ProgramFinder } from "@/components/program-finder";
 import { Section, SectionHeading } from "@/components/ui";
@@ -30,9 +30,9 @@ export default function CoursesPage() {
           align="left"
           eyebrow="All programs"
           title={<>Filter, sort and <span className="text-gradient">find your track</span></>}
-          sub="Pick a category or level and watch the catalogue reshuffle."
+          sub="Narrow the catalogue by category, level, duration and fee, or search for a skill or tool."
         />
-        <CoursesExplorer showSearch />
+        <CourseCatalog />
       </Section>
 
       <Section id="finder" className="bg-surface-2/50">

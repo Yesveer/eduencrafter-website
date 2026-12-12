@@ -1,3 +1,5 @@
+import { courses } from "./courses";
+
 export const site = {
   name: "EduEncrafters",
   tagline: "Technology-Enabled Education & Workforce Solutions",
@@ -14,12 +16,12 @@ export const nav = [
   {
     label: "Courses",
     href: "/courses",
+    /** desktop shows the categories + courses mega menu (src/components/courses-mega-menu.tsx); `children` feed the mobile menu */
+    mega: true,
+    // every program, generated from the course data so the menu stays in sync; "All Programs" is the footer link
     children: [
-      { label: "All Programs", href: "/courses", desc: "8 industry-aligned tracks" },
-      { label: "Cloud Computing Architect", href: "/courses/cloud-computing-architect", desc: "16 weeks · Cloud" },
-      { label: "Full Stack Next.js & MERN", href: "/courses/fullstack-nextjs-mern", desc: "20 weeks · Full Stack" },
-      { label: "DevOps & Kubernetes", href: "/courses/devops-kubernetes-masterclass", desc: "14 weeks · DevOps" },
-      { label: "AI & Machine Learning", href: "/courses/ai-machine-learning-engineering", desc: "18 weeks · AI & ML" },
+      ...courses.map((c) => ({ label: c.title, href: `/courses/${c.slug}`, desc: `${c.weeks} weeks · ${c.category}` })),
+      { label: "View All Programs", href: "/courses", desc: `Browse and filter all ${courses.length} programs`, footer: true },
     ],
   },
   {
@@ -49,7 +51,7 @@ export const footerCols = [
       { label: "AI & Machine Learning Engineering", href: "/courses/ai-machine-learning-engineering" },
       { label: "Cybersecurity Analyst & SOC", href: "/courses/cybersecurity-analyst-soc" },
       { label: "Data Science & Big Data Analytics", href: "/courses/data-science-big-data" },
-      { label: "View All 8 Programs", href: "/courses" },
+      { label: `View All ${courses.length} Programs`, href: "/courses" },
     ],
   },
   {

@@ -9,6 +9,12 @@ import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
 import { AuthButtons, MobileAuthButtons } from "./auth-buttons";
 import { nav } from "@/data/site";
+import { CoursesMegaMenu } from "./courses-mega-menu";
+
+type NavChild = { label: string; href: string; desc?: string; footer?: boolean };
+const isFooter = (c: NavChild) => !!c.footer;
+/** Menus with many links (e.g. Courses) open as a two-column panel. */
+const wide = (item: { children?: NavChild[] }) => (item.children?.length ?? 0) > 6;
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -66,27 +72,53 @@ export function SiteHeader() {
                 )}
               </Link>
               <AnimatePresence>
-                {item.children && hover === item.label && (
+                {"mega" in item && item.mega && hover === item.label && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 6 }}
+                    transition={{ duration: 0.18 }}
+                    className="fixed left-1/2 top-16 w-[min(72rem,calc(100vw-2rem))] -translate-x-1/2 pt-2 lg:top-[72px]"
+                  >
+                    <CoursesMegaMenu />
+                  </motion.div>
+                )}
+                {item.children && !("mega" in item && item.mega) && hover === item.label && (
                   <motion.div
                     initial={{ opacity: 0, y: 8, scale: 0.98 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 6, scale: 0.98 }}
                     transition={{ duration: 0.18 }}
-                    className="absolute left-1/2 top-full w-80 -translate-x-1/2 pt-3"
+                    className={`absolute top-full pt-3 ${wide(item) ? "left-0 w-[40rem]" : "left-1/2 w-80 -translate-x-1/2"}`}
                   >
                     <div className="relative rounded-2xl border border-line bg-surface p-2 shadow-[0_24px_60px_-20px_rgba(2,8,23,0.35)]">
-                      <span aria-hidden className="absolute -top-1.5 left-1/2 size-3 -translate-x-1/2 rotate-45 border-l border-t border-line bg-surface" />
-                      {item.children.map((c) => (
+                      <span aria-hidden className={`absolute -top-1.5 size-3 rotate-45 border-l border-t border-line bg-surface ${wide(item) ? "left-10" : "left-1/2 -translate-x-1/2"}`} />
+                      <div className={wide(item) ? "grid grid-cols-2 gap-1" : ""}>
+                        {item.children.filter((c) => !isFooter(c)).map((c) => (
+                          <Link
+                            key={c.href + c.label}
+                            href={c.href}
+                            className="group flex items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 transition-colors hover:bg-surface-2"
+                          >
+                            <span className="min-w-0">
+                              <span className="block text-sm font-semibold">{c.label}</span>
+                              <span className="block text-xs text-muted">{c.desc}</span>
+                            </span>
+                            <ArrowRight className="size-4 shrink-0 -translate-x-1 text-brand opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />
+                          </Link>
+                        ))}
+                      </div>
+                      {item.children.filter(isFooter).map((c) => (
                         <Link
                           key={c.href + c.label}
                           href={c.href}
-                          className="group flex items-center justify-between rounded-xl px-3.5 py-2.5 transition-colors hover:bg-surface-2"
+                          className="group mt-1 flex items-center justify-between rounded-xl border-t border-line bg-brand/5 px-3.5 py-3 transition-colors hover:bg-brand/10"
                         >
                           <span>
-                            <span className="block text-sm font-semibold">{c.label}</span>
+                            <span className="block text-sm font-bold text-brand">{c.label}</span>
                             <span className="block text-xs text-muted">{c.desc}</span>
                           </span>
-                          <ArrowRight className="size-4 -translate-x-1 text-brand opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />
+                          <ArrowRight className="size-4 text-brand transition-transform group-hover:translate-x-1" />
                         </Link>
                       ))}
                     </div>
